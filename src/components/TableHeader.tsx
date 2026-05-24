@@ -78,7 +78,7 @@ const TableHeader = React.memo(function TableHeader() {
                       '& .MuiTableSortLabel-icon': { color: 'primary.contrastText !important' },
                     }}
                   >
-                    <Box display="flex" alignItems="center" gap={0.5}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                       {col.label}
                       {sortIndex >= 0 && state.sorts.length > 1 && (
                         <Typography

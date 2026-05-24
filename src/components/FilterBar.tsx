@@ -40,7 +40,7 @@ const FilterBar = React.memo(function FilterBar() {
         backgroundColor: 'grey.50',
       }}
     >
-      <Stack direction="row" alignItems="center" spacing={1} mb={1} flexWrap="wrap">
+      <Stack direction="row" sx={{ alignItems: 'center', mb: 1, flexWrap: 'wrap' }} spacing={1}>
         <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
           FILTERS
         </Typography>
@@ -71,7 +71,7 @@ const FilterBar = React.memo(function FilterBar() {
         )}
       </Stack>
 
-      <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
         {FILTER_FIELDS.map(({ key, label, placeholder }) => (
           <TextField
             key={key}
@@ -83,10 +83,10 @@ const FilterBar = React.memo(function FilterBar() {
               dispatch({ type: 'SET_FILTER', field: key, value: e.target.value })
             }
             sx={{ width: 160 }}
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
           />
         ))}
-      </Stack>
+      </Box>
     </Box>
   );
 });

@@ -4,7 +4,6 @@ import React, {
   useReducer,
   useMemo,
   useEffect,
-  useCallback,
   useRef,
 } from 'react';
 import type { TableState, TableAction, Employee } from '../types';

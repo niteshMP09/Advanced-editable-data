@@ -5,6 +5,13 @@ const DEPARTMENTS = [
   'Operations', 'Design', 'Legal', 'Support', 'Product',
 ];
 
+const CITIES = [
+  'New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix',
+  'Philadelphia', 'San Antonio', 'San Diego', 'Dallas', 'San Jose',
+  'Austin', 'Jacksonville', 'Fort Worth', 'Columbus', 'Charlotte',
+  'Indianapolis', 'San Francisco', 'Seattle', 'Denver', 'Nashville',
+];
+
 const ROLES = [
   'Manager', 'Senior Developer', 'Developer', 'Analyst', 'Designer',
   'Director', 'VP', 'Coordinator', 'Specialist', 'Lead',
@@ -48,6 +55,7 @@ export function generateData(count = 10000): Employee[] {
       name: `${firstName} ${lastName}`,
       email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${i}@company.com`,
       department,
+      city: pick(CITIES),
       role,
       salary: Math.round((40000 + Math.random() * 120000) / 100) * 100,
       age: Math.floor(22 + Math.random() * 40),

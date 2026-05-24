@@ -1,27 +1,34 @@
 import React from 'react';
 import {
   Box,
-  Typography,
   Button,
-  ButtonGroup,
   Select,
   MenuItem,
-  IconButton,
-  Tooltip,
+  Typography,
   Badge,
-  Divider,
   Stack,
 } from '@mui/material';
 import DownloadIcon from '@mui/icons-material/Download';
 import ViewListIcon from '@mui/icons-material/ViewList';
-import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
+import LayersIcon from '@mui/icons-material/Layers';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { useTable } from '../context/TableContext';
 import { exportToCSV } from '../utils/tableUtils';
 
-const TableToolbar = React.memo(function TableToolbar() {
+interface TableToolbarProps {
+  showFilters: boolean;
+  onToggleFilters: () => void;
+}
+
+const TableToolbar = React.memo(function TableToolbar({
+  showFilters,
+  onToggleFilters,
+}: TableToolbarProps) {
   const { state, dispatch, processedData, hasUnsavedChanges } = useTable();
   const unsavedCount = Object.keys(state.editState).length;
+  const activeFilterCount = Object.values(state.filters).filter((v) => v.trim()).length;
 
   return (
     <Box
@@ -31,82 +38,106 @@ const TableToolbar = React.memo(function TableToolbar() {
         display: 'flex',
         alignItems: 'center',
         flexWrap: 'wrap',
-        gap: 2,
+        gap: 1.5,
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
-      <Box flex={1} minWidth={200}>
-        <Typography variant="h6" fontWeight={700} color="primary">
-          Employee Data Table
-        </Typography>
-        <Typography variant="caption" color="text.secondary">
-          {state.data.length.toLocaleString()} total rows
-          {state.sorts.length > 0 && ` · ${state.sorts.length} sort(s) active`}
-        </Typography>
-      </Box>
-
-      {hasUnsavedChanges && (
-        <Stack direction="row" alignItems="center" spacing={0.5}>
-          <WarningAmberIcon color="warning" fontSize="small" />
-          <Typography variant="caption" color="warning.main" fontWeight={600}>
-            {unsavedCount} row{unsavedCount > 1 ? 's' : ''} with unsaved changes
-          </Typography>
-        </Stack>
-      )}
-
-      {/* View toggle */}
-      <Tooltip title={state.useVirtualScroll ? 'Switch to Pagination' : 'Switch to Virtual Scroll'}>
-        <ButtonGroup size="small" variant="outlined">
+      {/* Left controls */}
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flex: 1, flexWrap: 'wrap' }}>
+        {/* Filters toggle */}
+        <Badge badgeContent={activeFilterCount || null} color="primary" overlap="circular">
           <Button
-            startIcon={<DynamicFeedIcon />}
-            variant={state.useVirtualScroll ? 'contained' : 'outlined'}
-            onClick={() => !state.useVirtualScroll && dispatch({ type: 'TOGGLE_VIRTUAL_SCROLL' })}
-          >
-            Virtual
-          </Button>
-          <Button
-            startIcon={<ViewListIcon />}
-            variant={!state.useVirtualScroll ? 'contained' : 'outlined'}
-            onClick={() => state.useVirtualScroll && dispatch({ type: 'TOGGLE_VIRTUAL_SCROLL' })}
-          >
-            Paginated
-          </Button>
-        </ButtonGroup>
-      </Tooltip>
-
-      {/* Rows per page (only in pagination mode) */}
-      {!state.useVirtualScroll && (
-        <Box display="flex" alignItems="center" gap={1}>
-          <Typography variant="caption">Rows per page:</Typography>
-          <Select
             size="small"
-            value={state.pageSize}
-            onChange={(e) =>
-              dispatch({ type: 'SET_PAGE_SIZE', pageSize: Number(e.target.value) })
+            variant="outlined"
+            startIcon={<FilterListIcon />}
+            endIcon={
+              <KeyboardArrowDownIcon
+                sx={{
+                  transform: showFilters ? 'rotate(180deg)' : 'none',
+                  transition: 'transform 0.2s',
+                  ml: -0.5,
+                }}
+              />
             }
-            sx={{ minWidth: 70 }}
+            onClick={onToggleFilters}
+            sx={{
+              borderColor: showFilters || activeFilterCount > 0 ? 'primary.main' : 'divider',
+              color: showFilters || activeFilterCount > 0 ? 'primary.main' : 'text.secondary',
+              textTransform: 'none',
+              fontWeight: 500,
+            }}
           >
-            {[25, 50, 100, 200].map((n) => (
-              <MenuItem key={n} value={n}>{n}</MenuItem>
-            ))}
-          </Select>
-        </Box>
-      )}
+            Filters
+          </Button>
+        </Badge>
 
-      <Divider orientation="vertical" flexItem />
-
-      {/* Export */}
-      <Tooltip title="Export visible data to CSV">
+        {/* Virtual scroll button */}
         <Button
           size="small"
-          variant="outlined"
-          startIcon={<DownloadIcon />}
-          onClick={() => exportToCSV(processedData)}
+          variant={state.useVirtualScroll ? 'contained' : 'outlined'}
+          startIcon={<LayersIcon />}
+          onClick={() => !state.useVirtualScroll && dispatch({ type: 'TOGGLE_VIRTUAL_SCROLL' })}
+          sx={{ textTransform: 'none', fontWeight: 500 }}
         >
-          Export CSV
+          Virtual
         </Button>
-      </Tooltip>
+
+        {/* Paginated button */}
+        <Button
+          size="small"
+          variant={!state.useVirtualScroll ? 'contained' : 'outlined'}
+          startIcon={<ViewListIcon />}
+          onClick={() => state.useVirtualScroll && dispatch({ type: 'TOGGLE_VIRTUAL_SCROLL' })}
+          sx={{ textTransform: 'none', fontWeight: 500 }}
+        >
+          Paginated
+        </Button>
+
+        {/* Rows per page (paginated mode only) */}
+        {!state.useVirtualScroll && (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography variant="caption" color="text.secondary">
+              Rows:
+            </Typography>
+            <Select
+              size="small"
+              value={state.pageSize}
+              onChange={(e) =>
+                dispatch({ type: 'SET_PAGE_SIZE', pageSize: Number(e.target.value) })
+              }
+              sx={{ minWidth: 70 }}
+            >
+              {[25, 50, 100, 200].map((n) => (
+                <MenuItem key={n} value={n}>
+                  {n}
+                </MenuItem>
+              ))}
+            </Select>
+          </Box>
+        )}
+
+        {/* Unsaved changes indicator */}
+        {hasUnsavedChanges && (
+          <Stack direction="row" sx={{ alignItems: 'center' }} spacing={0.5}>
+            <WarningAmberIcon color="warning" fontSize="small" />
+            <Typography variant="caption" color="warning.main" sx={{ fontWeight: 600 }}>
+              {unsavedCount} unsaved
+            </Typography>
+          </Stack>
+        )}
+      </Box>
+
+      {/* Right: Export CSV */}
+      <Button
+        size="small"
+        variant="outlined"
+        startIcon={<DownloadIcon />}
+        onClick={() => exportToCSV(processedData)}
+        sx={{ textTransform: 'none', fontWeight: 500 }}
+      >
+        Export CSV
+      </Button>
     </Box>
   );
 });

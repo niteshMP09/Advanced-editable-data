@@ -25,6 +25,8 @@ function DataTable() {
   const { state, dispatch, processedData } = useTable();
   const virtualContainerRef = React.useRef<HTMLDivElement>(null);
   const [virtualWidth, setVirtualWidth] = React.useState(TABLE_MIN_WIDTH);
+  const [showFilters, setShowFilters] = React.useState(false);
+  const toggleFilters = React.useCallback(() => setShowFilters((v) => !v), []);
 
   const updateVirtualWidth = React.useCallback(() => {
     const availableWidth = virtualContainerRef.current?.clientWidth ?? TABLE_MIN_WIDTH;
@@ -57,8 +59,8 @@ function DataTable() {
 
   return (
     <Paper elevation={2} sx={{ borderRadius: 2, overflow: 'hidden' }}>
-      <TableToolbar />
-      <FilterBar />
+      <TableToolbar showFilters={showFilters} onToggleFilters={toggleFilters} />
+      {showFilters && <FilterBar />}
 
       {state.useVirtualScroll ? (
         <Box ref={virtualContainerRef} sx={{ overflowX: 'auto', width: '100%' }}>

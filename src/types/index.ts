@@ -3,6 +3,7 @@ export interface Employee {
   name: string;
   email: string;
   department: string;
+  city: string;
   role: string;
   salary: number;
   age: number;

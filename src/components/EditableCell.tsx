@@ -100,7 +100,7 @@ const EditableCell = React.memo(function EditableCell({
         value={value}
         onChange={handleTextChange}
         sx={{ width: isNumeric ? 100 : field === 'email' ? 200 : 140 }}
-        inputProps={isNumeric ? { min: 0 } : undefined}
+        slotProps={isNumeric ? { input: { inputProps: { min: 0 } } } : undefined}
       />
     </CellWrapper>
   );
