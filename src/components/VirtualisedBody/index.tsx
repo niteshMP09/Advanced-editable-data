@@ -1,9 +1,9 @@
-import React from 'react';
+import { useMemo } from 'react';
 import { FixedSizeList } from 'react-window';
-import type { ListChildComponentProps } from 'react-window';
 import { Box } from '@mui/material';
 import type { Employee } from '../../types';
-import EditableRow from '../EditableRow';
+import { ROW_HEIGHT } from '../../utils/virtualisedBodyConfig';
+import VirtualRow from './VirtualRow';
 
 interface VirtualizedBodyProps {
   rows: Employee[];
@@ -12,32 +12,16 @@ interface VirtualizedBodyProps {
   columnWidths: Record<string, number>;
 }
 
-interface VirtualItemData {
-  rows: Employee[];
-  columnWidths: Record<string, number>;
-}
-
-const ROW_HEIGHT = 52;
-
-// Each virtual row rendered by react-window
-const VirtualRow = React.memo(function VirtualRow({
-  index,
-  style,
-  data,
-}: ListChildComponentProps<VirtualItemData>) {
-  const row = data.rows[index];
-  return (
-    <EditableRow
-      key={row.id}
-      row={row}
-      style={style}
-      virtual
-      virtualColumnWidths={data.columnWidths}
-    />
+function VirtualizedBody({
+  rows,
+  containerHeight,
+  containerWidth,
+  columnWidths,
+}: VirtualizedBodyProps) {
+  const itemData = useMemo(
+    () => ({ rows, columnWidths }),
+    [rows, columnWidths]
   );
-});
-
-function VirtualizedBody({ rows, containerHeight, containerWidth, columnWidths }: VirtualizedBodyProps) {
 
   return (
     <Box sx={{ display: 'block', overflow: 'hidden' }}>
@@ -45,7 +29,7 @@ function VirtualizedBody({ rows, containerHeight, containerWidth, columnWidths }
         height={containerHeight}
         itemCount={rows.length}
         itemSize={ROW_HEIGHT}
-        itemData={{ rows, columnWidths }}
+        itemData={itemData}
         width={containerWidth}
         overscanCount={5}
         style={{ overflowX: 'hidden' }}
