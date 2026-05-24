@@ -14,6 +14,15 @@ A high-performance, feature-rich editable data table built with React + TypeScri
 - **Unsaved changes warning** — Toolbar badge + browser `beforeunload` prompt
 - **Context + Reducer state** — All table state managed via `TableContext` + `tableReducer`
 
+## Deliverables
+
+✅ **GitHub repo or zip with source code** — Complete source code is included in this repository
+
+✅ **README with:**
+- **Setup instructions** — See [Setup](#setup) section below
+- **Approach and decisions taken** — See [Architecture & Decisions](#architecture--decisions) section
+- **Known limitations** — See [Known Limitations](#known-limitations) section
+
 ## Setup
 
 ```bash
