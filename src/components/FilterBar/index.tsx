@@ -1,34 +1,28 @@
-import React from 'react';
-import {
-  Box,
-  TextField,
-  Button,
-  Typography,
-  Chip,
-  Stack,
-} from '@mui/material';
-import FilterListOffIcon from '@mui/icons-material/FilterListOff';
+import React, { useCallback, useMemo } from 'react';
+import { Box } from '@mui/material';
 import type { Employee } from '../../types';
 import { useTable } from '../../context/TableContext';
-
-interface FilterField {
-  key: keyof Employee;
-  label: string;
-  placeholder: string;
-}
-
-const FILTER_FIELDS: FilterField[] = [
-  { key: 'name',       label: 'Name',       placeholder: 'Search name...' },
-  { key: 'email',      label: 'Email',      placeholder: 'Search email...' },
-  { key: 'department', label: 'Department', placeholder: 'Search dept...' },
-  { key: 'role',       label: 'Role',       placeholder: 'Search role...' },
-  { key: 'salary',     label: 'Salary',     placeholder: '>50000 or <80000' },
-  { key: 'status',     label: 'Status',     placeholder: 'Active / Inactive' },
-];
+import FilterHeader from './FilterHeader';
+import FilterInputs from './FilterInputs';
 
 const FilterBar = React.memo(function FilterBar() {
   const { state, dispatch, processedData } = useTable();
-  const activeCount = Object.values(state.filters).filter((v) => v.trim()).length;
+
+  const activeCount = useMemo(
+    () => Object.values(state.filters).filter((v) => v.trim()).length,
+    [state.filters]
+  );
+
+  const handleFilterChange = useCallback(
+    (field: keyof Employee, value: string) => {
+      dispatch({ type: 'SET_FILTER', field, value });
+    },
+    [dispatch]
+  );
+
+  const handleClearAll = useCallback(() => {
+    dispatch({ type: 'CLEAR_FILTERS' });
+  }, [dispatch]);
 
   return (
     <Box
@@ -40,53 +34,12 @@ const FilterBar = React.memo(function FilterBar() {
         backgroundColor: 'grey.50',
       }}
     >
-      <Stack direction="row" sx={{ alignItems: 'center', mb: 1, flexWrap: 'wrap' }} spacing={1}>
-        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-          FILTERS
-        </Typography>
-        {activeCount > 0 && (
-          <Chip
-            label={`${activeCount} active`}
-            size="small"
-            color="primary"
-            variant="outlined"
-          />
-        )}
-        <Chip
-          label={`${processedData.length.toLocaleString()} rows`}
-          size="small"
-          variant="outlined"
-        />
-        {activeCount > 0 && (
-          <Button
-            size="small"
-            startIcon={<FilterListOffIcon />}
-            onClick={() => dispatch({ type: 'CLEAR_FILTERS' })}
-            color="error"
-            variant="outlined"
-            sx={{ ml: 'auto !important' }}
-          >
-            Clear All
-          </Button>
-        )}
-      </Stack>
-
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
-        {FILTER_FIELDS.map(({ key, label, placeholder }) => (
-          <TextField
-            key={key}
-            label={label}
-            placeholder={placeholder}
-            size="small"
-            value={state.filters[key] ?? ''}
-            onChange={(e) =>
-              dispatch({ type: 'SET_FILTER', field: key, value: e.target.value })
-            }
-            sx={{ width: 160 }}
-            slotProps={{ inputLabel: { shrink: true } }}
-          />
-        ))}
-      </Box>
+      <FilterHeader
+        activeCount={activeCount}
+        rowCount={processedData.length}
+        onClearAll={handleClearAll}
+      />
+      <FilterInputs filters={state.filters} onFilterChange={handleFilterChange} />
     </Box>
   );
 });
