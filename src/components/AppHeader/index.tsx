@@ -1,58 +1,12 @@
-import React, { useMemo } from 'react';
-import { Box, Typography, Paper, Avatar } from '@mui/material';
+import { useMemo } from 'react';
+import { Box, Typography, Avatar } from '@mui/material';
 import TableChartIcon from '@mui/icons-material/TableChart';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import CorporateFareIcon from '@mui/icons-material/CorporateFare';
-
 import { useTable } from '../../context/TableContext';
-
-interface StatCardProps {
-  label: string;
-  value: string;
-  icon: React.ReactNode;
-  iconBg: string;
-  iconColor: string;
-}
-
-function StatCard({ label, value, icon, iconBg, iconColor }: StatCardProps) {
-  return (
-    <Paper
-      elevation={0}
-      sx={{
-        flex: '1 1 0',
-        minWidth: 160,
-        px: 2.5,
-        py: 2,
-        borderRadius: 2,
-        border: '1px solid',
-        borderColor: 'divider',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 2,
-        backgroundColor: 'white',
-      }}
-    >
-      <Avatar sx={{ bgcolor: iconBg, width: 40, height: 40 }}>
-        <Box sx={{ color: iconColor, display: 'flex', alignItems: 'center' }}>
-          {icon}
-        </Box>
-      </Avatar>
-      <Box>
-        <Typography
-          variant="caption"
-          color="text.secondary"
-          sx={{ fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block' }}
-        >
-          {label}
-        </Typography>
-        <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-          {value}
-        </Typography>
-      </Box>
-    </Paper>
-  );
-}
+import { APP_HEADER_STAT_ITEMS } from '../../utils/appHeaderStats';
+import StatCard from './StatCard';
 
 export default function AppHeader() {
   const { state } = useTable();
@@ -66,6 +20,21 @@ export default function AppHeader() {
     const departments = new Set(data.map((e) => e.department)).size;
     return { total: data.length, avgSalary, departments };
   }, [state.data]);
+
+  const statValues = useMemo(
+    () => ({
+      total: stats.total.toLocaleString(),
+      avgSalary: `$${stats.avgSalary.toLocaleString()}`,
+      departments: String(stats.departments),
+    }),
+    [stats]
+  );
+
+  const iconMap = {
+    records: <PeopleAltIcon fontSize="small" />,
+    salary: <AttachMoneyIcon fontSize="small" />,
+    departments: <CorporateFareIcon fontSize="small" />,
+  };
 
   return (
     <Box sx={{ mb: 3 }}>
@@ -91,28 +60,16 @@ export default function AppHeader() {
       </Box>
 
       <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-        <StatCard
-          label="Total Records"
-          value={stats.total.toLocaleString()}
-          icon={<PeopleAltIcon fontSize="small" />}
-          iconBg="#eef2ff"
-          iconColor="#6b7280"
-        />
-        <StatCard
-          label="Avg Salary"
-          value={`$${stats.avgSalary.toLocaleString()}`}
-          icon={<AttachMoneyIcon fontSize="small" />}
-          iconBg="#f0fdf4"
-          iconColor="#16a34a"
-        />
-        <StatCard
-          label="Departments"
-          value={String(stats.departments)}
-          icon={<CorporateFareIcon fontSize="small" />}
-          iconBg="#faf5ff"
-          iconColor="#9333ea"
-        />
-
+        {APP_HEADER_STAT_ITEMS.map((item) => (
+          <StatCard
+            key={item.valueKey}
+            label={item.label}
+            value={statValues[item.valueKey]}
+            icon={iconMap[item.iconKey]}
+            iconBg={item.iconBg}
+            iconColor={item.iconColor}
+          />
+        ))}
       </Box>
     </Box>
   );

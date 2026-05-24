@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo } from 'react';
 import {
   Box,
   Typography,
@@ -36,23 +36,23 @@ function DataTable() {
     setVirtualWidth(Math.max(TABLE_MIN_WIDTH, availableWidth));
   }, []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     updateVirtualWidth();
     window.addEventListener('resize', updateVirtualWidth);
     return () => window.removeEventListener('resize', updateVirtualWidth);
   }, [updateVirtualWidth]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (state.useVirtualScroll) updateVirtualWidth();
   }, [state.useVirtualScroll, updateVirtualWidth]);
 
-  const paginatedRows = React.useMemo(() => {
+  const paginatedRows = useMemo(() => {
     if (state.useVirtualScroll) return [];
     const start = state.page * state.pageSize;
     return processedData.slice(start, start + state.pageSize);
   }, [processedData, state.page, state.pageSize, state.useVirtualScroll]);
 
-  const virtualColumnWidths = React.useMemo(() => {
+  const virtualColumnWidths = useMemo(() => {
     const scale = virtualWidth / TABLE_MIN_WIDTH;
     return COLUMNS.reduce<Record<string, number>>((acc, col) => {
       acc[col.key] = Math.round(col.width * scale);
