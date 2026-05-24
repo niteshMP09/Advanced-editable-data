@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import {
   TableRow,
   TableCell,
+  Box,
   IconButton,
   Tooltip,
   Chip,
@@ -17,6 +18,7 @@ import EditableCell from './EditableCell';
 interface EditableRowProps {
   row: Employee;
   style?: React.CSSProperties;
+  virtual?: boolean;
 }
 
 const STATUS_COLORS: Record<Employee['status'], 'success' | 'error' | 'warning'> = {
@@ -29,7 +31,7 @@ const EDITABLE_FIELDS: (keyof Employee)[] = [
   'name', 'email', 'department', 'role', 'salary', 'age', 'joinDate', 'status',
 ];
 
-const EditableRow = React.memo(function EditableRow({ row, style }: EditableRowProps) {
+const EditableRow = React.memo(function EditableRow({ row, style, virtual = false }: EditableRowProps) {
   const { state, dispatch } = useTable();
   const isEditing = row.id in state.editState;
   const draft = state.editState[row.id] ?? row;
@@ -47,33 +49,40 @@ const EditableRow = React.memo(function EditableRow({ row, style }: EditableRowP
     [dispatch, row.id]
   );
 
+  const rowSx = {
+    backgroundColor: isEditing ? 'action.selected' : 'background.paper',
+    '&:hover': { backgroundColor: isEditing ? 'action.selected' : 'action.hover' },
+    display: style ? 'flex' : undefined,
+    alignItems: style ? 'center' : undefined,
+    borderBottom: '1px solid',
+    borderColor: 'divider',
+  };
+
+  const RowWrapper = virtual ? Box : TableRow;
+  const StaticCell = virtual ? Box : TableCell;
+
   return (
-    <TableRow
+    <RowWrapper
       style={style}
-      hover
-      sx={{
-        backgroundColor: isEditing ? 'action.selected' : undefined,
-        '&:hover': { backgroundColor: isEditing ? 'action.selected' : undefined },
-        display: style ? 'flex' : undefined,
-        alignItems: style ? 'center' : undefined,
-      }}
+      hover={virtual ? undefined : true}
+      sx={rowSx}
     >
       {/* ID cell — never editable */}
-      <TableCell sx={{ py: 0.75, width: 60, minWidth: 60, fontSize: '0.875rem' }}>
+      <StaticCell sx={{ py: 0.75, px: 1, width: 60, minWidth: 60, fontSize: '0.875rem' }}>
         {row.id}
-      </TableCell>
+      </StaticCell>
 
       {EDITABLE_FIELDS.map((field) => {
         const displayVal = isEditing ? (draft[field] ?? row[field]) : row[field];
         if (field === 'status' && !isEditing) {
           return (
-            <TableCell key={field} sx={{ py: 0.75, width: fieldWidth(field), minWidth: fieldWidth(field) }}>
+            <StaticCell key={field} sx={{ py: 0.75, px: 1, width: fieldWidth(field), minWidth: fieldWidth(field) }}>
               <Chip
                 label={String(row[field])}
                 color={STATUS_COLORS[row.status]}
                 size="small"
               />
-            </TableCell>
+            </StaticCell>
           );
         }
         return (
@@ -83,12 +92,14 @@ const EditableRow = React.memo(function EditableRow({ row, style }: EditableRowP
             value={displayVal as string | number}
             isEditing={isEditing}
             onChange={handleChange}
+            virtual={virtual}
+            width={fieldWidth(field)}
           />
         );
       })}
 
       {/* Actions */}
-      <TableCell sx={{ py: 0.5, width: 120, minWidth: 120 }}>
+      <StaticCell sx={{ py: 0.5, px: 1, width: 120, minWidth: 120, display: 'flex', alignItems: 'center' }}>
         {isEditing ? (
           <>
             <Tooltip title="Save">
@@ -118,8 +129,8 @@ const EditableRow = React.memo(function EditableRow({ row, style }: EditableRowP
             )}
           </>
         )}
-      </TableCell>
-    </TableRow>
+      </StaticCell>
+    </RowWrapper>
   );
 });
 

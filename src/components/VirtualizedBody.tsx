@@ -1,13 +1,14 @@
-import React, { useRef, useCallback } from 'react';
+import React from 'react';
 import { FixedSizeList } from 'react-window';
 import type { ListChildComponentProps } from 'react-window';
-import { Box, TableBody } from '@mui/material';
+import { Box } from '@mui/material';
 import type { Employee } from '../types';
 import EditableRow from './EditableRow';
 
 interface VirtualizedBodyProps {
   rows: Employee[];
   containerHeight: number;
+  containerWidth: number;
 }
 
 const ROW_HEIGHT = 52;
@@ -19,21 +20,19 @@ const VirtualRow = React.memo(function VirtualRow({
   data,
 }: ListChildComponentProps<Employee[]>) {
   const row = data[index];
-  return <EditableRow key={row.id} row={row} style={style} />;
+  return <EditableRow key={row.id} row={row} style={style} virtual />;
 });
 
-function VirtualizedBody({ rows, containerHeight }: VirtualizedBodyProps) {
-  const listRef = useRef<FixedSizeList>(null);
+function VirtualizedBody({ rows, containerHeight, containerWidth }: VirtualizedBodyProps) {
 
   return (
     <Box sx={{ display: 'block', overflow: 'hidden' }}>
       <FixedSizeList
-        ref={listRef}
         height={containerHeight}
         itemCount={rows.length}
         itemSize={ROW_HEIGHT}
         itemData={rows}
-        width="100%"
+        width={containerWidth}
         overscanCount={5}
         style={{ overflowX: 'hidden' }}
       >

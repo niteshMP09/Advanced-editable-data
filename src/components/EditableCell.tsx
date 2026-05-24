@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { TableCell, TextField, Select, MenuItem } from '@mui/material';
+import { TableCell, TextField, Select, MenuItem, Box } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
 import type { Employee } from '../types';
 
@@ -8,6 +8,8 @@ interface EditableCellProps {
   value: string | number;
   isEditing: boolean;
   onChange: (field: keyof Employee, value: string | number) => void;
+  virtual?: boolean;
+  width?: number;
 }
 
 const NUMERIC_FIELDS: (keyof Employee)[] = ['salary', 'age'];
@@ -22,6 +24,8 @@ const EditableCell = React.memo(function EditableCell({
   value,
   isEditing,
   onChange,
+  virtual = false,
+  width = 120,
 }: EditableCellProps) {
   const isNumeric = NUMERIC_FIELDS.includes(field);
   const isStatus = field === 'status';
@@ -42,19 +46,21 @@ const EditableCell = React.memo(function EditableCell({
     [field, onChange]
   );
 
+  const CellWrapper = virtual ? Box : TableCell;
+
   if (!isEditing) {
     return (
-      <TableCell sx={{ py: 0.75, fontSize: '0.875rem' }}>
+      <CellWrapper sx={{ py: 0.75, px: 1, fontSize: '0.875rem', width, minWidth: width }}>
         {field === 'salary'
           ? `$${Number(value).toLocaleString()}`
           : String(value)}
-      </TableCell>
+      </CellWrapper>
     );
   }
 
   if (isStatus) {
     return (
-      <TableCell sx={{ py: 0.5 }}>
+      <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
         <Select
           size="small"
           value={String(value)}
@@ -65,13 +71,13 @@ const EditableCell = React.memo(function EditableCell({
             <MenuItem key={opt} value={opt}>{opt}</MenuItem>
           ))}
         </Select>
-      </TableCell>
+      </CellWrapper>
     );
   }
 
   if (isDepartment) {
     return (
-      <TableCell sx={{ py: 0.5 }}>
+      <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
         <Select
           size="small"
           value={String(value)}
@@ -82,12 +88,12 @@ const EditableCell = React.memo(function EditableCell({
             <MenuItem key={opt} value={opt}>{opt}</MenuItem>
           ))}
         </Select>
-      </TableCell>
+      </CellWrapper>
     );
   }
 
   return (
-    <TableCell sx={{ py: 0.5 }}>
+    <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
       <TextField
         size="small"
         type={isNumeric ? 'number' : 'text'}
@@ -96,7 +102,7 @@ const EditableCell = React.memo(function EditableCell({
         sx={{ width: isNumeric ? 100 : field === 'email' ? 200 : 140 }}
         inputProps={isNumeric ? { min: 0 } : undefined}
       />
-    </TableCell>
+    </CellWrapper>
   );
 });
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Box,
+  Typography,
   TablePagination,
   TableBody,
   Table,
@@ -13,6 +14,7 @@ import TableHeader from './TableHeader';
 import VirtualizedBody from './VirtualizedBody';
 import TableToolbar from './TableToolbar';
 import FilterBar from './FilterBar';
+import { COLUMNS } from './TableHeader';
 
 const VIRTUAL_TABLE_HEIGHT = 600;
 
@@ -33,35 +35,60 @@ function DataTable() {
       <TableToolbar />
       <FilterBar />
 
-      <TableContainer sx={{ maxHeight: VIRTUAL_TABLE_HEIGHT + 60, overflowX: 'auto' }}>
-        <Table
-          stickyHeader
-          size="small"
-          sx={{ minWidth: TABLE_MIN_WIDTH, tableLayout: 'fixed' }}
-        >
-          <TableHeader />
+      {state.useVirtualScroll ? (
+        <Box sx={{ overflowX: 'auto' }}>
+          <Box sx={{ minWidth: TABLE_MIN_WIDTH }}>
+            <Box
+              sx={{
+                display: 'flex',
+                backgroundColor: 'primary.main',
+                borderBottom: '1px solid',
+                borderColor: 'divider',
+              }}
+            >
+              {COLUMNS.map((col) => (
+                <Box
+                  key={col.key}
+                  sx={{
+                    py: 1.5,
+                    px: 1,
+                    width: col.width,
+                    minWidth: col.width,
+                    color: 'primary.contrastText',
+                    fontWeight: 700,
+                    fontSize: '0.8rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                  }}
+                >
+                  <Typography variant="inherit">{col.label}</Typography>
+                </Box>
+              ))}
+            </Box>
 
-          {state.useVirtualScroll ? (
-            /* Virtual scroll mode: react-window renders rows outside standard <tbody> */
-            <tbody>
-              <tr>
-                <td colSpan={10} style={{ padding: 0, border: 'none' }}>
-                  <VirtualizedBody
-                    rows={processedData}
-                    containerHeight={VIRTUAL_TABLE_HEIGHT}
-                  />
-                </td>
-              </tr>
-            </tbody>
-          ) : (
+            <VirtualizedBody
+              rows={processedData}
+              containerHeight={VIRTUAL_TABLE_HEIGHT}
+              containerWidth={TABLE_MIN_WIDTH}
+            />
+          </Box>
+        </Box>
+      ) : (
+        <TableContainer sx={{ maxHeight: VIRTUAL_TABLE_HEIGHT + 60, overflowX: 'auto' }}>
+          <Table
+            stickyHeader
+            size="small"
+            sx={{ minWidth: TABLE_MIN_WIDTH, tableLayout: 'fixed' }}
+          >
+            <TableHeader />
             <TableBody>
               {paginatedRows.map((row) => (
                 <EditableRow key={row.id} row={row} />
               ))}
             </TableBody>
-          )}
-        </Table>
-      </TableContainer>
+          </Table>
+        </TableContainer>
+      )}
 
       {!state.useVirtualScroll && (
         <TablePagination
