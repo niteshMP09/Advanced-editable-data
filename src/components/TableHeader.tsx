@@ -56,6 +56,13 @@ const TableHeader = React.memo(function TableHeader() {
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 userSelect: 'none',
+                backgroundColor: sortEntry
+                  ? 'rgba(255,255,255,0.18) !important'
+                  : undefined,
+                borderBottom: sortEntry
+                  ? '3px solid rgba(255,255,255,0.85) !important'
+                  : undefined,
+                transition: 'background-color 0.2s',
               }}
             >
               {col.sortable ? (

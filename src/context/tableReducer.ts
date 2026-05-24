@@ -84,6 +84,12 @@ export function tableReducer(state: TableState, action: TableAction): TableState
       return { ...state, sorts: newSorts, page: 0 };
     }
 
+    case 'REMOVE_SORT':
+      return { ...state, sorts: state.sorts.filter((s) => s.key !== action.key), page: 0 };
+
+    case 'CLEAR_SORTS':
+      return { ...state, sorts: [], page: 0 };
+
     case 'SET_FILTER':
       return {
         ...state,

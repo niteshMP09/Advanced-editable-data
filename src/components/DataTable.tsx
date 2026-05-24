@@ -103,6 +103,9 @@ function DataTable() {
                       cursor: col.sortable ? 'pointer' : 'default',
                       display: 'flex',
                       alignItems: 'center',
+                      backgroundColor: isActive ? 'rgba(255,255,255,0.18)' : undefined,
+                      borderBottom: isActive ? '3px solid rgba(255,255,255,0.85)' : '3px solid transparent',
+                      transition: 'background-color 0.2s',
                       '&:hover': col.sortable
                         ? { backgroundColor: 'rgba(255,255,255,0.1)' }
                         : undefined,

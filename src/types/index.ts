@@ -49,6 +49,8 @@ export type TableAction =
   | { type: 'CANCEL_EDIT'; rowId: number }
   | { type: 'UNDO_ROW'; rowId: number }
   | { type: 'SET_SORT'; key: keyof Employee }
+  | { type: 'REMOVE_SORT'; key: keyof Employee }
+  | { type: 'CLEAR_SORTS' }
   | { type: 'SET_FILTER'; field: string; value: string }
   | { type: 'CLEAR_FILTERS' }
   | { type: 'SET_PAGE'; page: number }
