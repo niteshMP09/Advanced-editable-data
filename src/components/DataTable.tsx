@@ -7,7 +7,10 @@ import {
   Table,
   TableContainer,
   Paper,
+  TableSortLabel,
+  Tooltip,
 } from '@mui/material';
+import type { Employee } from '../types';
 import { useTable } from '../context/TableContext';
 import EditableRow from './EditableRow';
 import TableHeader from './TableHeader';
@@ -73,24 +76,90 @@ function DataTable() {
                 borderColor: 'divider',
               }}
             >
-              {COLUMNS.map((col) => (
-                <Box
-                  key={col.key}
-                  sx={{
-                    py: 1.5,
-                    px: 1,
-                    width: virtualColumnWidths[col.key],
-                    minWidth: virtualColumnWidths[col.key],
-                    color: 'primary.contrastText',
-                    fontWeight: 700,
-                    fontSize: '0.8rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                  }}
-                >
-                  <Typography variant="inherit">{col.label}</Typography>
-                </Box>
-              ))}
+              {COLUMNS.map((col) => {
+                const sortEntry = state.sorts.find((s) => s.key === col.key);
+                const sortIndex = state.sorts.findIndex((s) => s.key === col.key);
+                const isActive = !!sortEntry && sortEntry.direction !== null;
+
+                return (
+                  <Box
+                    key={col.key}
+                    onClick={
+                      col.sortable
+                        ? () => dispatch({ type: 'SET_SORT', key: col.key as keyof Employee })
+                        : undefined
+                    }
+                    sx={{
+                      py: 1.5,
+                      px: 1,
+                      width: virtualColumnWidths[col.key],
+                      minWidth: virtualColumnWidths[col.key],
+                      color: 'primary.contrastText',
+                      fontWeight: 700,
+                      fontSize: '0.8rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      userSelect: 'none',
+                      cursor: col.sortable ? 'pointer' : 'default',
+                      display: 'flex',
+                      alignItems: 'center',
+                      '&:hover': col.sortable
+                        ? { backgroundColor: 'rgba(255,255,255,0.1)' }
+                        : undefined,
+                    }}
+                  >
+                    {col.sortable ? (
+                      <Tooltip
+                        title={
+                          state.sorts.length > 1 && sortIndex >= 0
+                            ? `Sort priority: ${sortIndex + 1}`
+                            : 'Click to sort'
+                        }
+                        placement="top"
+                      >
+                        <TableSortLabel
+                          active={isActive}
+                          direction={sortEntry?.direction ?? 'asc'}
+                          onClick={() =>
+                            dispatch({ type: 'SET_SORT', key: col.key as keyof Employee })
+                          }
+                          sx={{
+                            color: 'primary.contrastText !important',
+                            '& .MuiTableSortLabel-icon': {
+                              color: 'primary.contrastText !important',
+                            },
+                          }}
+                        >
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                            {col.label}
+                            {sortIndex >= 0 && state.sorts.length > 1 && (
+                              <Typography
+                                component="span"
+                                sx={{
+                                  fontSize: '0.65rem',
+                                  fontWeight: 700,
+                                  background: 'rgba(255,255,255,0.25)',
+                                  borderRadius: '50%',
+                                  width: 16,
+                                  height: 16,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {sortIndex + 1}
+                              </Typography>
+                            )}
+                          </Box>
+                        </TableSortLabel>
+                      </Tooltip>
+                    ) : (
+                      <Typography variant="inherit">{col.label}</Typography>
+                    )}
+                  </Box>
+                );
+              })}
             </Box>
 
             <VirtualizedBody
