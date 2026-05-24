@@ -19,6 +19,7 @@ interface EditableRowProps {
   row: Employee;
   style?: React.CSSProperties;
   virtual?: boolean;
+  virtualColumnWidths?: Record<string, number>;
 }
 
 const STATUS_COLORS: Record<Employee['status'], 'success' | 'error' | 'warning'> = {
@@ -31,7 +32,7 @@ const EDITABLE_FIELDS: (keyof Employee)[] = [
   'name', 'email', 'department', 'role', 'salary', 'age', 'joinDate', 'status',
 ];
 
-const EditableRow = React.memo(function EditableRow({ row, style, virtual = false }: EditableRowProps) {
+const EditableRow = React.memo(function EditableRow({ row, style, virtual = false, virtualColumnWidths }: EditableRowProps) {
   const { state, dispatch } = useTable();
   const isEditing = row.id in state.editState;
   const draft = state.editState[row.id] ?? row;
@@ -60,15 +61,21 @@ const EditableRow = React.memo(function EditableRow({ row, style, virtual = fals
 
   const RowWrapper = virtual ? Box : TableRow;
   const StaticCell = virtual ? Box : TableCell;
+  const getCellWidth = (key: keyof Employee | 'actions' | 'id') => {
+    if (virtual && virtualColumnWidths?.[key]) return virtualColumnWidths[key];
+    if (key === 'actions') return 120;
+    if (key === 'id') return 60;
+    return fieldWidth(key as keyof Employee);
+  };
 
   return (
     <RowWrapper
       style={style}
       hover={virtual ? undefined : true}
-      sx={rowSx}
+      sx={{ ...rowSx, width: '100%' }}
     >
       {/* ID cell — never editable */}
-      <StaticCell sx={{ py: 0.75, px: 1, width: 60, minWidth: 60, fontSize: '0.875rem' }}>
+      <StaticCell sx={{ py: 0.75, px: 1, width: getCellWidth('id'), minWidth: getCellWidth('id'), fontSize: '0.875rem' }}>
         {row.id}
       </StaticCell>
 
@@ -76,7 +83,7 @@ const EditableRow = React.memo(function EditableRow({ row, style, virtual = fals
         const displayVal = isEditing ? (draft[field] ?? row[field]) : row[field];
         if (field === 'status' && !isEditing) {
           return (
-            <StaticCell key={field} sx={{ py: 0.75, px: 1, width: fieldWidth(field), minWidth: fieldWidth(field) }}>
+            <StaticCell key={field} sx={{ py: 0.75, px: 1, width: getCellWidth(field), minWidth: getCellWidth(field) }}>
               <Chip
                 label={String(row[field])}
                 color={STATUS_COLORS[row.status]}
@@ -93,13 +100,13 @@ const EditableRow = React.memo(function EditableRow({ row, style, virtual = fals
             isEditing={isEditing}
             onChange={handleChange}
             virtual={virtual}
-            width={fieldWidth(field)}
+            width={getCellWidth(field)}
           />
         );
       })}
 
       {/* Actions */}
-      <StaticCell sx={{ py: 0.5, px: 1, width: 120, minWidth: 120, display: 'flex', alignItems: 'center' }}>
+      <StaticCell sx={{ py: 0.5, px: 1, width: getCellWidth('actions'), minWidth: getCellWidth('actions'), display: 'flex', alignItems: 'center' }}>
         {isEditing ? (
           <>
             <Tooltip title="Save">

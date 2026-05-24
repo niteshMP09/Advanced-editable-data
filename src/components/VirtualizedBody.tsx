@@ -9,6 +9,12 @@ interface VirtualizedBodyProps {
   rows: Employee[];
   containerHeight: number;
   containerWidth: number;
+  columnWidths: Record<string, number>;
+}
+
+interface VirtualItemData {
+  rows: Employee[];
+  columnWidths: Record<string, number>;
 }
 
 const ROW_HEIGHT = 52;
@@ -18,12 +24,20 @@ const VirtualRow = React.memo(function VirtualRow({
   index,
   style,
   data,
-}: ListChildComponentProps<Employee[]>) {
-  const row = data[index];
-  return <EditableRow key={row.id} row={row} style={style} virtual />;
+}: ListChildComponentProps<VirtualItemData>) {
+  const row = data.rows[index];
+  return (
+    <EditableRow
+      key={row.id}
+      row={row}
+      style={style}
+      virtual
+      virtualColumnWidths={data.columnWidths}
+    />
+  );
 });
 
-function VirtualizedBody({ rows, containerHeight, containerWidth }: VirtualizedBodyProps) {
+function VirtualizedBody({ rows, containerHeight, containerWidth, columnWidths }: VirtualizedBodyProps) {
 
   return (
     <Box sx={{ display: 'block', overflow: 'hidden' }}>
@@ -31,7 +45,7 @@ function VirtualizedBody({ rows, containerHeight, containerWidth }: VirtualizedB
         height={containerHeight}
         itemCount={rows.length}
         itemSize={ROW_HEIGHT}
-        itemData={rows}
+        itemData={{ rows, columnWidths }}
         width={containerWidth}
         overscanCount={5}
         style={{ overflowX: 'hidden' }}
