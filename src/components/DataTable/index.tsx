@@ -10,14 +10,14 @@ import {
   TableSortLabel,
   Tooltip,
 } from '@mui/material';
-import type { Employee } from '../types';
-import { useTable } from '../context/TableContext';
-import EditableRow from './EditableRow';
-import TableHeader from './TableHeader';
-import VirtualizedBody from './VirtualizedBody';
-import TableToolbar from './TableToolbar';
-import FilterBar from './FilterBar';
-import { COLUMNS } from './TableHeader';
+import type { Employee } from '../../types';
+import { useTable } from '../../context/TableContext';
+import EditableRow from '../EditableRow';
+import TableHeader from '../TableHeader';
+import VirtualizedBody from '../VirtualisedBody';
+import TableToolbar from '../TableToolbar';
+import FilterBar from '../FilterBar';
+import { COLUMNS } from '../TableHeader';
 
 const VIRTUAL_TABLE_HEIGHT = 600;
 

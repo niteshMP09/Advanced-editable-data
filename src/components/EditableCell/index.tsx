@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { TableCell, TextField, Select, MenuItem, Box } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
-import type { Employee } from '../types';
+import type { Employee } from '../../types';
 
 interface EditableCellProps {
   field: keyof Employee;

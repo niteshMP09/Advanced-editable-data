@@ -5,7 +5,7 @@ import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import CorporateFareIcon from '@mui/icons-material/CorporateFare';
 
-import { useTable } from '../context/TableContext';
+import { useTable } from '../../context/TableContext';
 
 interface StatCardProps {
   label: string;

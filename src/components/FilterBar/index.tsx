@@ -8,8 +8,8 @@ import {
   Stack,
 } from '@mui/material';
 import FilterListOffIcon from '@mui/icons-material/FilterListOff';
-import type { Employee } from '../types';
-import { useTable } from '../context/TableContext';
+import type { Employee } from '../../types';
+import { useTable } from '../../context/TableContext';
 
 interface FilterField {
   key: keyof Employee;

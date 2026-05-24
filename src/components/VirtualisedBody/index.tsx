@@ -2,8 +2,8 @@ import React from 'react';
 import { FixedSizeList } from 'react-window';
 import type { ListChildComponentProps } from 'react-window';
 import { Box } from '@mui/material';
-import type { Employee } from '../types';
-import EditableRow from './EditableRow';
+import type { Employee } from '../../types';
+import EditableRow from '../EditableRow';
 
 interface VirtualizedBodyProps {
   rows: Employee[];

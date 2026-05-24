@@ -8,7 +8,6 @@ import {
   Badge,
   Stack,
   Chip,
-  Divider,
 } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
@@ -19,8 +18,8 @@ import LayersIcon from '@mui/icons-material/Layers';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import { useTable } from '../context/TableContext';
-import { exportToCSV } from '../utils/tableUtils';
+import { useTable } from '../../context/TableContext';
+import { exportToCSV } from '../../utils/tableUtils';
 
 interface TableToolbarProps {
   showFilters: boolean;
@@ -124,8 +123,17 @@ const TableToolbar = React.memo(function TableToolbar({
 
         {/* Active sort chips */}
         {state.sorts.length > 0 && (
-          <Stack direction="row" alignItems="center" spacing={0.75} flexWrap="wrap" useFlexGap
-            sx={{ pl: 0.5, borderLeft: '1px solid', borderColor: 'divider' }}
+          <Stack
+            direction="row"
+            spacing={0.75}
+            useFlexGap
+            sx={{
+              pl: 0.5,
+              borderLeft: '1px solid',
+              borderColor: 'divider',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+            }}
           >
             <SortIcon sx={{ fontSize: 16, color: 'primary.main' }} />
             {state.sorts.map((s, i) => (

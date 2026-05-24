@@ -8,8 +8,8 @@ import {
   Box,
   Typography,
 } from '@mui/material';
-import type { Employee } from '../types';
-import { useTable } from '../context/TableContext';
+import type { Employee } from '../../types';
+import { useTable } from '../../context/TableContext';
 
 interface Column {
   key: keyof Employee | 'actions';

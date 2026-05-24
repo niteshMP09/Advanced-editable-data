@@ -11,9 +11,9 @@ import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
 import UndoIcon from '@mui/icons-material/Undo';
-import type { Employee } from '../types';
-import { useTable } from '../context/TableContext';
-import EditableCell from './EditableCell';
+import type { Employee } from '../../types';
+import { useTable } from '../../context/TableContext';
+import EditableCell from '../EditableCell';
 
 interface EditableRowProps {
   row: Employee;
