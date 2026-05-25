@@ -15,6 +15,17 @@ A high-performance, feature-rich editable data table built with React + TypeScri
 - **Stats header** — Live summary cards (total records, average salary, department count)
 - **Context + Reducer state** — All table state managed via `TableContext` + `tableReducer`
 
+## Screenshots
+
+### Virtual Scrolling View
+![Virtual Scrolling Mode](src/assets/virtual.png)
+
+### Paginated View
+![Paginated Mode](src/assets/paginated.png)
+
+### Interactive Demo
+![Demo GIF](src/assets/dashborad.gif)
+
 ## Deliverables
 
 ✅ **GitHub repo or zip with source code** — Complete source code is included in this repository
