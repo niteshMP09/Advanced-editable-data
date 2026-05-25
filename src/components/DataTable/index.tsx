@@ -11,7 +11,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import type { Employee } from '../../types';
-import { useTable } from '../../context/TableContext';
+import { useTable } from '../../context';
 import EditableRow from '../EditableRow';
 import TableHeader from '../TableHeader';
 import VirtualizedBody from '../VirtualisedBody';

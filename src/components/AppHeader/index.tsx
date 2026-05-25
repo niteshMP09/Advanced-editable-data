@@ -4,7 +4,7 @@ import TableChartIcon from '@mui/icons-material/TableChart';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import CorporateFareIcon from '@mui/icons-material/CorporateFare';
-import { useTable } from '../../context/TableContext';
+import { useTable } from '../../context';
 import { APP_HEADER_STAT_ITEMS } from '../../utils/appHeaderStats';
 import StatCard from './StatCard';
 

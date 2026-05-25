@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { TableHead, TableRow } from '@mui/material';
 import type { Employee } from '../../types';
-import { useTable } from '../../context/TableContext';
+import { useTable } from '../../context';
 import { COLUMNS } from '../../utils/tableHeaderConfig';
 import HeaderCell from './HeaderCell';
 

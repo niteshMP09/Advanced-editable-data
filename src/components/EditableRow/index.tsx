@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import { TableRow, Box } from '@mui/material';
 import type { Employee } from '../../types';
-import { useTable } from '../../context/TableContext';
+import { useTable } from '../../context';
 import { getFieldWidth, SPECIAL_CELL_WIDTHS } from '../../utils/editableRowConfig';
 import RowIdCell from './RowIdCell';
 import RowFieldsList from './RowFieldsList';
