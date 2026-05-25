@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import { Box } from '@mui/material';
-import type { Employee } from '../../types';
-import { useTable } from '../../context';
+import type { Employee } from '@/types';
+import { useTable } from '@/context';
 import FilterHeader from './FilterHeader';
 import FilterInputs from './FilterInputs';
 

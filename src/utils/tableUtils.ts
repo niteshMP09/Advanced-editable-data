@@ -1,4 +1,4 @@
-import type { Employee, FilterConfig, SortConfig } from '../types';
+import type { Employee, FilterConfig, SortConfig } from '@/types';
 
 export function applyFilters(data: Employee[], filters: FilterConfig): Employee[] {
   const activeFilters = Object.entries(filters).filter(([, v]) => v.trim() !== '');

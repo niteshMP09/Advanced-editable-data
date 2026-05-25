@@ -1,4 +1,4 @@
-import type { Employee } from '../types';
+import type { Employee } from '@/types';
 
 const DEPARTMENTS = [
   'Engineering', 'Marketing', 'Sales', 'HR', 'Finance',

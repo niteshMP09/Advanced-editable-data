@@ -1,4 +1,4 @@
-import type { Employee } from '../types';
+import type { Employee } from '@/types';
 
 export const STATUS_COLORS: Record<Employee['status'], 'success' | 'error' | 'warning'> = {
   Active: 'success',

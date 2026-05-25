@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { TableCell, Box } from '@mui/material';
-import type { Employee } from '../../types';
+import type { Employee } from '@/types';
 import StatusSelect from './StatusSelect';
 import DepartmentSelect from './DepartmentSelect';
 import EditableInput from './EditableInput';

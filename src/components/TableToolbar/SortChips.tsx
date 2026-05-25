@@ -3,7 +3,7 @@ import { Box, Stack, Chip, Button, Typography } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import SortIcon from '@mui/icons-material/Sort';
-import type { Employee, SortConfig } from '../../types';
+import type { Employee, SortConfig } from '@/types';
 
 interface SortChipsProps {
   sorts: SortConfig[];

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ListChildComponentProps } from 'react-window';
-import type { Employee } from '../../types';
-import EditableRow from '../EditableRow';
+import type { Employee } from '@/types';
+import EditableRow from '@/components/EditableRow';
 
 interface VirtualItemData {
   rows: Employee[];

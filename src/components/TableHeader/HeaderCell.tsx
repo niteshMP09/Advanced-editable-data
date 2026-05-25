@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { TableCell, TableSortLabel, Tooltip, Box } from '@mui/material';
-import type { Employee } from '../../types';
-import type { Column } from '../../utils/tableHeaderConfig';
+import type { Employee } from '@/types';
+import type { Column } from '@/utils/tableHeaderConfig';
 import SortPriorityBadge from './SortPriorityBadge';
 
 interface HeaderCellProps {

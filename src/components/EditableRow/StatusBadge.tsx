@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, TableCell, Chip } from '@mui/material';
-import type { Employee } from '../../types';
-import { STATUS_COLORS } from '../../utils/editableRowConfig';
+import type { Employee } from '@/types';
+import { STATUS_COLORS } from '@/utils/editableRowConfig';
 
 interface StatusBadgeProps {
   status: Employee['status'];

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { FixedSizeList } from 'react-window';
 import { Box } from '@mui/material';
-import type { Employee } from '../../types';
-import { ROW_HEIGHT } from '../../utils/virtualisedBodyConfig';
+import type { Employee } from '@/types';
+import { ROW_HEIGHT } from '@/utils/virtualisedBodyConfig';
 import VirtualRow from './VirtualRow';
 
 interface VirtualizedBodyProps {

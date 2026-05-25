@@ -1,8 +1,8 @@
 import React, { useCallback } from 'react';
 import { TableHead, TableRow } from '@mui/material';
-import type { Employee } from '../../types';
-import { useTable } from '../../context';
-import { COLUMNS } from '../../utils/tableHeaderConfig';
+import type { Employee } from '@/types';
+import { useTable } from '@/context';
+import { COLUMNS } from '@/utils/tableHeaderConfig';
 import HeaderCell from './HeaderCell';
 
 const TableHeader = React.memo(function TableHeader() {
@@ -39,5 +39,5 @@ const TableHeader = React.memo(function TableHeader() {
   );
 });
 
-export { COLUMNS } from '../../utils/tableHeaderConfig';
+export { COLUMNS } from '@/utils/tableHeaderConfig';
 export default TableHeader;

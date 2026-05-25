@@ -6,10 +6,10 @@ import React, {
   useEffect,
   useRef,
 } from 'react';
-import type { TableState, TableAction, Employee } from '../../types';
+import type { TableState, TableAction, Employee } from '@/types';
 import { tableReducer } from '../tableReducer';
-import { generateData } from '../../utils/generateData';
-import { applyFilters, applySort } from '../../utils/tableUtils';
+import { generateData } from '@/utils/generateData';
+import { applyFilters, applySort } from '@/utils/tableUtils';
 
 interface TableContextValue {
   state: TableState;

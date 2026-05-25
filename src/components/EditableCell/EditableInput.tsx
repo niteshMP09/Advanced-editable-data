@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { Box, TextField, TableCell } from '@mui/material';
-import type { Employee } from '../../types';
-import { NUMERIC_FIELDS } from '../../utils/editableCellOptions';
+import type { Employee } from '@/types';
+import { NUMERIC_FIELDS } from '@/utils/editableCellOptions';
 
 interface EditableInputProps {
   field: keyof Employee;

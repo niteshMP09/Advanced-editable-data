@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Box, Select, MenuItem, Typography } from '@mui/material';
-import { PAGE_SIZE_OPTIONS } from '../../utils/tableToolbarConfig';
+import { PAGE_SIZE_OPTIONS } from '@/utils/tableToolbarConfig';
 
 interface RowsPerPageSelectProps {
   pageSize: number;

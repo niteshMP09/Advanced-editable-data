@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, TextField } from '@mui/material';
-import type { Employee } from '../../types';
-import { FILTER_FIELDS } from '../../utils/filterBarConfig';
+import type { Employee } from '@/types';
+import { FILTER_FIELDS } from '@/utils/filterBarConfig';
 
 interface FilterInputsProps {
   filters: Partial<Record<keyof Employee, string>>;

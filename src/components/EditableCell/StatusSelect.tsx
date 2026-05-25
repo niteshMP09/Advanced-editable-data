@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { Box, Select, MenuItem, TableCell } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material/Select';
-import { STATUS_OPTIONS } from '../../utils/editableCellOptions';
+import { STATUS_OPTIONS } from '@/utils/editableCellOptions';
 
 interface StatusSelectProps {
   value: string | number;

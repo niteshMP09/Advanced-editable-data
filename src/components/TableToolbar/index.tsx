@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 import { Box } from '@mui/material';
-import type { Employee } from '../../types';
-import { useTable } from '../../context';
-import { exportToCSV } from '../../utils/tableUtils';
+import type { Employee } from '@/types';
+import { useTable } from '@/context';
+import { exportToCSV } from '@/utils/tableUtils';
 import FiltersToggleButton from './FiltersToggleButton';
 import ViewToggleButtons from './ViewToggleButtons';
 import RowsPerPageSelect from './RowsPerPageSelect';

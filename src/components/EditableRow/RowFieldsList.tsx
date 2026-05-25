@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
-import type { Employee } from '../../types';
-import { EDITABLE_FIELDS } from '../../utils/editableRowConfig';
-import EditableCell from '../EditableCell';
+import type { Employee } from '@/types';
+import { EDITABLE_FIELDS } from '@/utils/editableRowConfig';
+import EditableCell from '@/components/EditableCell';
 import StatusBadge from './StatusBadge';
 
 interface RowFieldsListProps {
