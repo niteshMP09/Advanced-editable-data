@@ -1,4 +1,4 @@
-import type { TableState, TableAction, Employee } from '../types';
+import type { TableState, TableAction, Employee } from '../../types';
 
 export function tableReducer(state: TableState, action: TableAction): TableState {
   switch (action.type) {
