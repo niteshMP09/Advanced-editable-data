@@ -26,12 +26,12 @@ const StatusSelect = React.memo(function StatusSelect({
   const CellWrapper = virtual ? Box : TableCell;
 
   return (
-    <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
+    <CellWrapper sx={{ py: 0.5, px: 0.75, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
       <Select
         size="small"
         value={String(value)}
         onChange={handleSelectChange}
-        sx={{ minWidth: 110 }}
+        fullWidth
       >
         {STATUS_OPTIONS.map((opt) => (
           <MenuItem key={opt} value={opt}>

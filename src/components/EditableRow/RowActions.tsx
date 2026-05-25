@@ -29,16 +29,26 @@ const RowActions = React.memo(function RowActions({
   const CellWrapper = virtual ? Box : TableCell;
 
   return (
-    <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
+    <CellWrapper sx={{ py: 0.5, px: 0.75, width, minWidth: width, display: 'flex', alignItems: 'center', gap: 0.25 }}>
       {isEditing ? (
         <>
           <Tooltip title="Save">
-            <IconButton size="small" color="primary" onClick={onSave}>
+            <IconButton
+              size="small"
+              color="primary"
+              onClick={onSave}
+              sx={{ bgcolor: 'rgba(25,118,210,0.08)', '&:hover': { bgcolor: 'rgba(25,118,210,0.16)' } }}
+            >
               <SaveIcon fontSize="small" />
             </IconButton>
           </Tooltip>
           <Tooltip title="Cancel">
-            <IconButton size="small" color="error" onClick={onCancel}>
+            <IconButton
+              size="small"
+              color="error"
+              onClick={onCancel}
+              sx={{ bgcolor: 'rgba(211,47,47,0.08)', '&:hover': { bgcolor: 'rgba(211,47,47,0.16)' } }}
+            >
               <CancelIcon fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -46,7 +56,7 @@ const RowActions = React.memo(function RowActions({
       ) : (
         <>
           <Tooltip title="Edit">
-            <IconButton size="small" onClick={onStartEdit}>
+            <IconButton size="small" onClick={onStartEdit} sx={{ '&:hover': { color: 'primary.main' } }}>
               <EditIcon fontSize="small" />
             </IconButton>
           </Tooltip>

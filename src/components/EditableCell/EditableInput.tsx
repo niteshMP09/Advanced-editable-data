@@ -31,13 +31,13 @@ const EditableInput = React.memo(function EditableInput({
   const CellWrapper = virtual ? Box : TableCell;
 
   return (
-    <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
+    <CellWrapper sx={{ py: 0.5, px: 0.75, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
       <TextField
         size="small"
         type={isNumeric ? 'number' : 'text'}
         value={value}
         onChange={handleTextChange}
-        sx={{ width: isNumeric ? 100 : field === 'email' ? 200 : 140 }}
+        fullWidth
         slotProps={isNumeric ? { input: { inputProps: { min: 0 } } } : undefined}
       />
     </CellWrapper>

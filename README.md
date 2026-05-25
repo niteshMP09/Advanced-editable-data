@@ -12,6 +12,7 @@ A high-performance, feature-rich editable data table built with React + TypeScri
 - **Advanced filtering** — Per-column text search; numeric filters support operators (`>50000`, `<=80000`, `=42`)
 - **CSV export** — Exports the currently filtered/sorted dataset
 - **Unsaved changes warning** — Toolbar badge + browser `beforeunload` prompt
+- **Stats header** — Live summary cards (total records, average salary, department count)
 - **Context + Reducer state** — All table state managed via `TableContext` + `tableReducer`
 
 ## Deliverables
@@ -43,21 +44,63 @@ npm run preview
 
 ```
 src/
-├── types/           # TypeScript interfaces (Employee, TableState, actions)
+├── types/
+│   └── index.ts                  # TypeScript interfaces (Employee, TableState, actions)
+├── theme/
+│   └── appTheme.ts               # MUI theme configuration
 ├── context/
-│   ├── TableContext.tsx   # React Context provider + useTable hook
-│   └── tableReducer.ts   # Pure reducer handling all table actions
+│   ├── index.ts                  # Re-exports
+│   ├── TableContext/
+│   │   └── index.tsx             # React Context provider + useTable hook
+│   └── tableReducer/
+│       └── index.ts              # Pure reducer handling all table actions
 ├── utils/
-│   ├── generateData.ts   # Generates 10,000 fake employee rows
-│   └── tableUtils.ts     # Filter, sort, and CSV export utilities
+│   ├── generateData.ts           # Generates 10,000 fake employee rows
+│   ├── tableUtils.ts             # Filter, sort, and CSV export utilities
+│   ├── appHeaderStats.ts         # Stat card config for AppHeader
+│   ├── editableCellOptions.ts    # Dropdown options (department, status)
+│   ├── editableRowConfig.ts      # Column field definitions for editable rows
+│   ├── filterBarConfig.ts        # Filter input column config
+│   ├── tableHeaderConfig.ts      # Column header definitions and sort config
+│   ├── tableToolbarConfig.ts     # Toolbar button/view config
+│   └── virtualisedBodyConfig.ts  # Row height and overscan config for react-window
 └── components/
-    ├── DataTable.tsx        # Main container; toggles virtual/paginated mode
-    ├── TableToolbar.tsx     # Top bar: title, mode toggle, unsaved warning, CSV export
-    ├── FilterBar.tsx        # Filter inputs per column
-    ├── TableHeader.tsx      # Sticky headers with multi-sort labels
-    ├── EditableRow.tsx      # Single row with edit/save/cancel/undo buttons
-    ├── EditableCell.tsx     # Cell: text input, number input, or select dropdown
-    └── VirtualizedBody.tsx  # react-window FixedSizeList wrapper
+    ├── index.ts                  # Barrel exports
+    ├── AppHeader/
+    │   ├── index.tsx             # Header with app title and live stat cards
+    │   └── StatCard.tsx          # Individual stat card (records / salary / depts)
+    ├── DataTable/
+    │   └── index.tsx             # Main container; toggles virtual/paginated mode
+    ├── EditableCell/
+    │   ├── index.tsx             # Cell switcher (input / select)
+    │   ├── EditableInput.tsx     # Text and numeric input cell
+    │   ├── DepartmentSelect.tsx  # Department dropdown cell
+    │   └── StatusSelect.tsx      # Status dropdown cell
+    ├── EditableRow/
+    │   ├── index.tsx             # Full row with edit/save/cancel/undo logic
+    │   ├── RowActions.tsx        # Save / Cancel / Undo action buttons
+    │   ├── RowFieldsList.tsx     # Renders all editable cells for a row
+    │   ├── RowIdCell.tsx         # Read-only ID cell
+    │   └── StatusBadge.tsx       # Coloured status chip (read mode)
+    ├── FilterBar/
+    │   ├── index.tsx             # Collapsible filter panel container
+    │   ├── FilterHeader.tsx      # Filter panel title and clear-all button
+    │   └── FilterInputs.tsx      # Per-column filter input fields
+    ├── TableHeader/
+    │   ├── index.tsx             # Sticky column header row
+    │   ├── HeaderCell.tsx        # Sortable individual header cell
+    │   └── SortPriorityBadge.tsx # Numbered badge showing multi-sort priority
+    ├── TableToolbar/
+    │   ├── index.tsx             # Toolbar container
+    │   ├── ExportCSVButton.tsx   # CSV export button
+    │   ├── FiltersToggleButton.tsx  # Show/hide filter bar toggle
+    │   ├── RowsPerPageSelect.tsx # Page-size selector (pagination mode)
+    │   ├── SortChips.tsx         # Active sort chips with remove button
+    │   ├── UnsavedChangesIndicator.tsx  # Badge warning of unsaved rows
+    │   └── ViewToggleButtons.tsx # Virtual / Paginated mode toggle
+    └── VirtualisedBody/
+        ├── index.tsx             # react-window FixedSizeList wrapper
+        └── VirtualRow.tsx        # Single virtualised row renderer
 ```
 
 ## Architecture & Decisions
@@ -66,11 +109,13 @@ src/
 |---|---|
 | **react-window FixedSizeList** | Only visible DOM rows (~12). All 10,000 rows stay in JS memory. Constant row height = O(1) scroll calculations. |
 | **Context + useReducer** | Predictable state transitions. Avoids Redux boilerplate for a self-contained feature. |
+| **Component subdirectories** | Each logical component lives in its own folder with co-located sub-components and a config util, keeping files small and responsibilities clear. |
+| **Config utils per component** | Files like `filterBarConfig.ts`, `tableHeaderConfig.ts` etc. keep column/field definitions out of JSX, making them easy to extend. |
 | **useMemo for filter/sort** | Recomputes only when data, filters, or sorts change — not on every render. |
 | **React.memo on row/cell** | Prevents unaffected rows re-rendering when one row enters edit mode. |
 | **Numeric filter operators** | `>`, `<`, `>=`, `<=`, `=` prefixes make salary/age filtering useful. |
-| **Undo per row (one level)** | Last 50 saves stored in history; simple and predictable. |
-| **Material UI** | Accessible components (TableSortLabel, Chip, Select) without custom ARIA. |
+| **Undo per row (one level)** | Last saved state stored per row; simple and predictable. |
+| **Material UI v9** | Accessible components (TableSortLabel, Chip, Select) without custom ARIA. |
 
 ## Known Limitations
 
@@ -78,71 +123,3 @@ src/
 - **Fixed column widths** — required for react-window row virtualization to work outside standard tbody
 - **Client-side only** — all 10,000 rows generated at startup; production would need server-side pagination
 - **No row add/delete** — scope was inline editing of existing rows only
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```

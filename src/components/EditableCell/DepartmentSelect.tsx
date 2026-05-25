@@ -26,12 +26,12 @@ const DepartmentSelect = React.memo(function DepartmentSelect({
   const CellWrapper = virtual ? Box : TableCell;
 
   return (
-    <CellWrapper sx={{ py: 0.5, px: 1, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
+    <CellWrapper sx={{ py: 0.5, px: 0.75, width, minWidth: width, display: 'flex', alignItems: 'center' }}>
       <Select
         size="small"
         value={String(value)}
         onChange={handleSelectChange}
-        sx={{ minWidth: 130 }}
+        fullWidth
       >
         {DEPARTMENT_OPTIONS.map((opt) => (
           <MenuItem key={opt} value={opt}>

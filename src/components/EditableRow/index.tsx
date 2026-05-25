@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
 import { TableRow, Box } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import type { Employee } from '@/types';
 import { useTable } from '@/context';
 import { getFieldWidth, SPECIAL_CELL_WIDTHS } from '@/utils/editableRowConfig';
@@ -53,14 +54,26 @@ const EditableRow = React.memo(function EditableRow({
 
   const rowSx = useMemo(
     () => ({
-      backgroundColor: isEditing ? 'action.selected' : 'background.paper',
+      backgroundColor: isEditing
+        ? (theme: import('@mui/material').Theme) =>
+            alpha(theme.palette.primary.main, 0.06)
+        : 'background.paper',
       '&:hover': {
-        backgroundColor: isEditing ? 'action.selected' : 'action.hover',
+        backgroundColor: isEditing
+          ? (theme: import('@mui/material').Theme) =>
+              alpha(theme.palette.primary.main, 0.06)
+          : 'action.hover',
       },
       display: style ? 'flex' : undefined,
       alignItems: style ? 'center' : undefined,
       borderBottom: '1px solid',
-      borderColor: 'divider',
+      borderColor: isEditing
+        ? (theme: import('@mui/material').Theme) =>
+            alpha(theme.palette.primary.main, 0.3)
+        : 'divider',
+      borderLeft: '3px solid',
+      borderLeftColor: isEditing ? 'primary.main' : 'transparent',
+      transition: 'background-color 0.15s ease, border-color 0.15s ease',
     }),
     [isEditing, style]
   );
