@@ -1,7 +1,6 @@
 import { CssBaseline, Container, Box, ThemeProvider } from '@mui/material';
 import { TableProvider } from './context/TableContext';
-import DataTable from './components/DataTable';
-import AppHeader from './components/AppHeader';
+import { AppHeader, DataTable } from './components';
 import { theme } from './theme/appTheme';
 
 function App() {
