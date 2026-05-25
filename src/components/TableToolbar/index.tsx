@@ -77,7 +77,6 @@ const TableToolbar = React.memo(function TableToolbar({
         borderColor: 'divider',
       }}
     >
-      {/* Left controls */}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flex: 1, flexWrap: 'wrap' }}>
         <FiltersToggleButton
           showFilters={showFilters}
@@ -111,7 +110,6 @@ const TableToolbar = React.memo(function TableToolbar({
         )}
       </Box>
 
-      {/* Right: Export CSV */}
       <ExportCSVButton onExport={handleExport} />
     </Box>
   );

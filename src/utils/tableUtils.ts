@@ -9,7 +9,7 @@ export function applyFilters(data: Employee[], filters: FilterConfig): Employee[
       const key = field as keyof Employee;
       const cellValue = row[key];
       if (typeof cellValue === 'number') {
-        // Support >, <, = prefix for numeric filters
+
         const trimmed = value.trim();
         if (trimmed.startsWith('>=')) return cellValue >= parseFloat(trimmed.slice(2));
         if (trimmed.startsWith('<=')) return cellValue <= parseFloat(trimmed.slice(2));

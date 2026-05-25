@@ -21,7 +21,7 @@ import { COLUMNS } from '@/components/TableHeader';
 
 const VIRTUAL_TABLE_HEIGHT = 600;
 
-// Column widths total: 60+160+220+130+150+110+70+110+110+120 = 1240
+
 const TABLE_MIN_WIDTH = 1240;
 
 function DataTable() {

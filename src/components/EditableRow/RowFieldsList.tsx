@@ -33,7 +33,7 @@ const RowFieldsList = React.memo(function RowFieldsList({
       {EDITABLE_FIELDS.map((field) => {
         const displayVal = isEditing ? (draft[field] ?? row[field]) : row[field];
         
-        // Status field has special rendering when not editing
+
         if (field === 'status' && !isEditing) {
           return (
             <StatusBadge

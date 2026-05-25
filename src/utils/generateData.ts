@@ -43,7 +43,7 @@ function randomDate(start: Date, end: Date): string {
 }
 
 export function generateData(count = 10000): Employee[] {
-  // Use a seeded-like deterministic approach for reproducibility
+
   const rows: Employee[] = [];
   for (let i = 1; i <= count; i++) {
     const firstName = pick(FIRST_NAMES);

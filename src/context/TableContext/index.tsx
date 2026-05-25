@@ -36,7 +36,7 @@ export function TableProvider({ children }: { children: React.ReactNode }) {
 
   const hasUnsavedChanges = Object.keys(state.editState).length > 0;
 
-  // Warn user before unload if unsaved changes
+
   const hasUnsavedRef = useRef(hasUnsavedChanges);
   useEffect(() => {
     hasUnsavedRef.current = hasUnsavedChanges;

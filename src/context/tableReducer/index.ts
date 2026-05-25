@@ -29,7 +29,7 @@ export function tableReducer(state: TableState, action: TableAction): TableState
       const previousRow = state.data.find((r) => r.id === action.rowId);
       if (!previousRow) return state;
 
-      // Snapshot previous values of only changed fields
+
       const changedFields: Partial<Employee> = {};
       (Object.keys(edits) as (keyof Employee)[]).forEach((k) => {
         if (edits[k] !== previousRow[k]) {

@@ -25,7 +25,7 @@ const EditableRow = React.memo(function EditableRow({
   const draft = (state.editState[row.id] ?? row) as Partial<Employee>;
   const hasHistory = state.history.some((h) => h.rowId === row.id);
 
-  // Memoize action callbacks
+
   const startEdit = useCallback(
     () => dispatch({ type: 'START_EDIT', rowId: row.id }),
     [dispatch, row.id]
@@ -50,7 +50,7 @@ const EditableRow = React.memo(function EditableRow({
     [dispatch, row.id]
   );
 
-  // Memoize row styling
+
   const rowSx = useMemo(
     () => ({
       backgroundColor: isEditing ? 'action.selected' : 'background.paper',
@@ -65,7 +65,7 @@ const EditableRow = React.memo(function EditableRow({
     [isEditing, style]
   );
 
-  // Memoize getCellWidth function
+
   const getCellWidth = useCallback(
     (key: keyof Employee | 'actions' | 'id') => {
       if (virtual && virtualColumnWidths?.[key]) {
